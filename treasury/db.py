@@ -106,6 +106,25 @@ CREATE TABLE IF NOT EXISTS coupons (
     UNIQUE(bond_id, period_start, period_end)
 );
 
+CREATE TABLE IF NOT EXISTS coupon_receipts (
+    id          INTEGER PRIMARY KEY,
+    label       TEXT NOT NULL UNIQUE,
+    series_id   INTEGER NOT NULL REFERENCES series(id),
+    amount_cents INTEGER NOT NULL,
+    received_at TEXT NOT NULL,
+    note        TEXT,
+    created_at  TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS coupon_receipt_allocations (
+    id           INTEGER PRIMARY KEY,
+    receipt_id   INTEGER NOT NULL REFERENCES coupon_receipts(id),
+    bond_id      INTEGER NOT NULL REFERENCES bonds(id),
+    coupon_id    INTEGER NOT NULL REFERENCES coupons(id),
+    amount_cents INTEGER NOT NULL,
+    allocated_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS redemption_receipts (
     id              INTEGER PRIMARY KEY,
     announcement_id INTEGER NOT NULL REFERENCES announcements(id),

@@ -1,0 +1,4710 @@
+{
+  "meta": {
+    "title": "模拟债券提前停息后基准曲线红线效力 — 合成数据演练",
+    "scenario_clock": "2026-07-10T12:30:00",
+    "currency": "integer cents; 1 值 = 100.00 元 = 10000 cents",
+    "answer": "红线不因子券提前停息而自动失效，也不允许手填状态绕过；它绑定课程配置、讲义年份版次、阈值与曲线版本。",
+    "scheme_adopted": "B_dual_version"
+  },
+  "constants": {
+    "series": "SF26",
+    "face_cents": 10000,
+    "p1_coupon_cents": 248,
+    "p2_coupon_cents": 202,
+    "batch_cash_cents": 10248,
+    "new_coupon_cash_cents": 496,
+    "line_old_bp": 390,
+    "line_new_bp": 380,
+    "versions": {
+      "V0": "CURVE-SF26-V0-PREISSUED",
+      "V1": "CURVE-SF26-V1-SOURCED",
+      "V2": "CURVE-SF26-V2-FOLLOWUP",
+      "V3": "CURVE-SF26-V3-VERIFIED",
+      "SWAP1": "CURVE-SF26-SWAP1-VOUCHER"
+    }
+  },
+  "main": {
+    "db": "benchmark_main.sqlite",
+    "runs": [
+      {
+        "run_id": "RUN-MAIN-01",
+        "run_at": "2026-07-03T18:00:00",
+        "scenario": "baseline_first_processing",
+        "course_code": "INV-2026-A",
+        "book_fingerprint": "a3a1a69a8dacb616",
+        "evidence_fingerprint": "692da5054c0749b7",
+        "adoption_rule": "LATEST",
+        "adopted_curve": "CURVE-SF26-V1-SOURCED",
+        "curve_digest": "440abbaffc802036",
+        "threshold_bp": 390,
+        "original_alert_id": "ALM-RED-20260703-A1",
+        "case_id": "CASE-RED-2026-001",
+        "action": "raise_alert"
+      },
+      {
+        "run_id": "RUN-MAIN-02",
+        "run_at": "2026-07-10T12:30:00",
+        "scenario": "mainline_new_sequence_withdraw",
+        "course_code": "INV-2026-A",
+        "book_fingerprint": "f96f34765a6926e0",
+        "evidence_fingerprint": "a1ebc4c2e948d99a",
+        "adoption_rule": "LATEST",
+        "adopted_curve": "CURVE-SF26-V2-FOLLOWUP",
+        "curve_digest": "c86fd142aa3a23fe",
+        "threshold_bp": 390,
+        "original_alert_id": "ALM-RED-20260703-A1",
+        "case_id": "CASE-RED-2026-001",
+        "action": "withdraw_warning"
+      },
+      {
+        "run_id": "RUN-MAIN-03",
+        "run_at": "2026-07-10T12:30:00",
+        "scenario": "mainline_new_class_verified_version",
+        "course_code": "INV-2026-B",
+        "book_fingerprint": "f96f34765a6926e0",
+        "evidence_fingerprint": "a1ebc4c2e948d99a",
+        "adoption_rule": "OFFICE_VERIFIED",
+        "adopted_curve": "CURVE-SF26-V3-VERIFIED",
+        "curve_digest": "f3383981dfa9bd89",
+        "threshold_bp": 380,
+        "original_alert_id": null,
+        "case_id": null,
+        "action": "clear"
+      }
+    ],
+    "versions": [
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V0-PREISSUED",
+          "kind": "preissued",
+          "published_at": "2026-06-01T18:00:00",
+          "as_of": "2026-06-01T18:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": null,
+          "status": "active",
+          "digest": "6836fab8fadcfa25"
+        },
+        "periods": [
+          {
+            "id": 1,
+            "version_code": "CURVE-SF26-V0-PREISSUED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 992,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 0,
+            "high_bp": 500
+          },
+          {
+            "id": 2,
+            "version_code": "CURVE-SF26-V0-PREISSUED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 808,
+            "non_interest_cents": 0,
+            "alive_cents": 808,
+            "low_bp": 0,
+            "high_bp": 401
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 1,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 3,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 5,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 7,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 2,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 6,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V1-SOURCED",
+          "kind": "sourced",
+          "published_at": "2026-07-03T18:00:00",
+          "as_of": "2026-07-03T18:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": "CURVE-SF26-V0-PREISSUED",
+          "status": "active",
+          "digest": "440abbaffc802036"
+        },
+        "periods": [
+          {
+            "id": 3,
+            "version_code": "CURVE-SF26-V1-SOURCED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 496,
+            "receivable_cents": 496,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 250,
+            "high_bp": 500
+          },
+          {
+            "id": 4,
+            "version_code": "CURVE-SF26-V1-SOURCED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 200
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "due_unpaid",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 3,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "due_unpaid",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 7,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V2-FOLLOWUP",
+          "kind": "followup",
+          "published_at": "2026-07-10T11:00:00",
+          "as_of": "2026-07-10T11:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": "CURVE-SF26-V1-SOURCED",
+          "status": "active",
+          "digest": "c86fd142aa3a23fe"
+        },
+        "periods": [
+          {
+            "id": 5,
+            "version_code": "CURVE-SF26-V2-FOLLOWUP",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 992,
+            "receivable_cents": 0,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 500,
+            "high_bp": 500
+          },
+          {
+            "id": 6,
+            "version_code": "CURVE-SF26-V2-FOLLOWUP",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 200
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 3,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 7,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V3-VERIFIED",
+          "kind": "verified",
+          "published_at": "2026-07-10T12:00:00",
+          "as_of": "2026-07-10T12:00:00",
+          "caliber": "live_pool",
+          "bulletin_no": "BUL-2026-07-STOP",
+          "parent_version": "CURVE-SF26-V2-FOLLOWUP",
+          "status": "active",
+          "digest": "f3383981dfa9bd89"
+        },
+        "periods": [
+          {
+            "id": 7,
+            "version_code": "CURVE-SF26-V3-VERIFIED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 992,
+            "receivable_cents": 0,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 500,
+            "high_bp": 500
+          },
+          {
+            "id": 8,
+            "version_code": "CURVE-SF26-V3-VERIFIED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 20000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 401
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 3,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 7,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      }
+    ],
+    "head_run": {
+      "run_id": "RUN-MAIN-02",
+      "run_at": "2026-07-10T12:30:00",
+      "scenario": "mainline_new_sequence_withdraw",
+      "course": {
+        "code": "INV-2026-A",
+        "title": "模拟投资课·秋季 A 班（已开课）",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第2版",
+        "red_line_bp": 390,
+        "adoption_rule": "LATEST",
+        "report_lock_version": "CURVE-SF26-V0-PREISSUED",
+        "recalibration_policy": "lock_preissued"
+      },
+      "adopted_curve": {
+        "version_code": "CURVE-SF26-V2-FOLLOWUP",
+        "kind": "followup",
+        "published_at": "2026-07-10T11:00:00",
+        "as_of": "2026-07-10T11:00:00",
+        "caliber": "gross_registered_face",
+        "bulletin_no": null,
+        "parent_version": "CURVE-SF26-V1-SOURCED",
+        "digest": "c86fd142aa3a23fe"
+      },
+      "threshold_bp": 390,
+      "original_alert_id": "ALM-RED-20260703-A1",
+      "case_id": "CASE-RED-2026-001",
+      "book_fingerprint": "f96f34765a6926e0",
+      "evidence_fingerprint": "a1ebc4c2e948d99a",
+      "evaluation": {
+        "findings": [],
+        "boundaries": [
+          {
+            "period_start": "2026-07-01",
+            "pay_date": "2027-01-01",
+            "low_bp": 0,
+            "high_bp": 200,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "face_base_cents": 40000,
+            "threshold_bp": 390,
+            "kind": "forward_curve_below_line",
+            "gap_bp": 190,
+            "note": "future segment's sourced contractual point is under the line"
+          },
+          {
+            "period_start": "2026-07-01",
+            "kind": "known_non_interest_segment",
+            "non_interest_cents": 404,
+            "note": "cancelled coupons of truly redeemed serials; excluded from the live curve"
+          }
+        ],
+        "action_recommendation": "clear"
+      },
+      "recommended_action": "clear",
+      "digest_verified": true
+    },
+    "new_class_run": {
+      "run_id": "RUN-MAIN-03",
+      "run_at": "2026-07-10T12:30:00",
+      "scenario": "mainline_new_class_verified_version",
+      "course": {
+        "code": "INV-2026-B",
+        "title": "模拟投资课·秋季 B 班（未开始）",
+        "office_code": "OFF-JY-2",
+        "lecture_year": 2026,
+        "lecture_edition": "第1版",
+        "red_line_bp": 380,
+        "adoption_rule": "OFFICE_VERIFIED",
+        "report_lock_version": "CURVE-SF26-V3-VERIFIED",
+        "recalibration_policy": "bulletin_recalibrate"
+      },
+      "adopted_curve": {
+        "version_code": "CURVE-SF26-V3-VERIFIED",
+        "kind": "verified",
+        "published_at": "2026-07-10T12:00:00",
+        "as_of": "2026-07-10T12:00:00",
+        "caliber": "live_pool",
+        "bulletin_no": "BUL-2026-07-STOP",
+        "parent_version": "CURVE-SF26-V2-FOLLOWUP",
+        "digest": "f3383981dfa9bd89"
+      },
+      "threshold_bp": 380,
+      "original_alert_id": null,
+      "case_id": null,
+      "book_fingerprint": "f96f34765a6926e0",
+      "evidence_fingerprint": "a1ebc4c2e948d99a",
+      "evaluation": {
+        "findings": [],
+        "boundaries": [
+          {
+            "period_start": "2026-07-01",
+            "kind": "known_non_interest_segment",
+            "non_interest_cents": 404,
+            "note": "cancelled coupons of truly redeemed serials; excluded from the live curve"
+          }
+        ],
+        "action_recommendation": "clear"
+      },
+      "recommended_action": "clear",
+      "digest_verified": true
+    },
+    "withdrawal": {
+      "case_id": "CASE-RED-2026-001",
+      "alert_id": "ALM-RED-20260703-A1",
+      "withdrawal_no": "WDR-20260710-A1",
+      "status": "closed"
+    },
+    "case_ledger": {
+      "case": {
+        "case_id": "CASE-RED-2026-001",
+        "course_code": "INV-2026-A",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第2版",
+        "original_alert_id": "ALM-RED-20260703-A1",
+        "title": "提前停息后基准红线预警 CASE-RED-2026-001（P1 到期实收口径低于 390bp）",
+        "status": "closed",
+        "close_action": "warning_withdrawn",
+        "opened_at": "2026-07-03T18:00:00",
+        "closed_at": "2026-07-10T12:30:00",
+        "resolution_json": "{\"actor\":\"校验席-林岚\",\"evidence_version\":\"CURVE-SF26-V2-FOLLOWUP\",\"reason\":\"新序列 CP-0710/CV-CP0710 实收 A-2、A-4 到期 P1 息票各 2.48；V2 显示 P1 现金端点 500bp 已回到旧红线 390bp 之上，原现金待证警告撤销\",\"run_id\":\"RUN-MAIN-02\",\"withdrawal_no\":\"WDR-20260710-A1\"}",
+        "created_at": "2026-07-03T18:00:00"
+      },
+      "original_alert": {
+        "alert_id": "ALM-RED-20260703-A1",
+        "course_code": "INV-2026-A",
+        "case_id": "CASE-RED-2026-001",
+        "curve_version": "CURVE-SF26-V1-SOURCED",
+        "threshold_bp": 390,
+        "metric": "matured_cash_low_bp",
+        "scope_period_start": "2026-01-01",
+        "severity": "warning_cash_gap",
+        "finding_json": "{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}",
+        "status": "withdrawn",
+        "created_at": "2026-07-03T18:00:00",
+        "raised_by": "校验席-林岚",
+        "withdrawn_at": "2026-07-10T12:30:00",
+        "withdrawal_ref": "WDR-20260710-A1",
+        "note": "首次处理按课程配置采用的曲线生成的原报警票，快照不可改写"
+      },
+      "events": [
+        {
+          "event_at": "2026-07-03T18:00:00",
+          "event_type": "alert_raised",
+          "actor": "校验席-林岚",
+          "run_id": "RUN-MAIN-01",
+          "curve_version": "CURVE-SF26-V1-SOURCED",
+          "alert_id": "ALM-RED-20260703-A1",
+          "detail_json": "{\"all_findings\":[{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}],\"boundaries\":[{\"cash_cents\":0,\"face_base_cents\":40000,\"gap_bp\":190,\"high_bp\":200,\"kind\":\"forward_curve_below_line\",\"low_bp\":0,\"non_interest_cents\":404,\"note\":\"future segment's sourced contractual point is under the line\",\"pay_date\":\"2027-01-01\",\"period_start\":\"2026-07-01\",\"receivable_cents\":404,\"threshold_bp\":390},{\"kind\":\"known_non_interest_segment\",\"non_interest_cents\":404,\"note\":\"cancelled coupons of truly redeemed serials; excluded from the live curve\",\"period_start\":\"2026-07-01\"}],\"finding\":{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}}"
+        },
+        {
+          "event_at": "2026-07-10T12:00:00",
+          "event_type": "boundaries_routed",
+          "actor": "校验席-林岚",
+          "run_id": null,
+          "curve_version": "CURVE-SF26-V3-VERIFIED",
+          "alert_id": null,
+          "detail_json": "{\"note\":\"停息/远期曲线边界随方案B路由到下一时段获批核验线\",\"routed\":2,\"target_version\":\"CURVE-SF26-V3-VERIFIED\"}"
+        },
+        {
+          "event_at": "2026-07-10T12:30:00",
+          "event_type": "run_processed",
+          "actor": "校验席引擎",
+          "run_id": "RUN-MAIN-02",
+          "curve_version": "CURVE-SF26-V2-FOLLOWUP",
+          "alert_id": "ALM-RED-20260703-A1",
+          "detail_json": "{\"action\":null,\"boundaries\":[{\"cash_cents\":0,\"face_base_cents\":40000,\"gap_bp\":190,\"high_bp\":200,\"kind\":\"forward_curve_below_line\",\"low_bp\":0,\"non_interest_cents\":404,\"note\":\"future segment's sourced contractual point is under the line\",\"pay_date\":\"2027-01-01\",\"period_start\":\"2026-07-01\",\"receivable_cents\":404,\"threshold_bp\":390},{\"kind\":\"known_non_interest_segment\",\"non_interest_cents\":404,\"note\":\"cancelled coupons of truly redeemed serials; excluded from the live curve\",\"period_start\":\"2026-07-01\"}],\"findings\":[],\"scenario\":\"mainline_new_sequence_withdraw\"}"
+        },
+        {
+          "event_at": "2026-07-10T12:30:00",
+          "event_type": "warning_withdrawn",
+          "actor": "校验席-林岚",
+          "run_id": "RUN-MAIN-02",
+          "curve_version": "CURVE-SF26-V2-FOLLOWUP",
+          "alert_id": "ALM-RED-20260703-A1",
+          "detail_json": "{\"reason\":\"新序列 CP-0710/CV-CP0710 实收 A-2、A-4 到期 P1 息票各 2.48；V2 显示 P1 现金端点 500bp 已回到旧红线 390bp 之上，原现金待证警告撤销\",\"withdrawal_no\":\"WDR-20260710-A1\"}"
+        },
+        {
+          "event_at": "2026-07-10T12:30:00",
+          "event_type": "case_closed",
+          "actor": "校验席-林岚",
+          "run_id": "RUN-MAIN-02",
+          "curve_version": "CURVE-SF26-V2-FOLLOWUP",
+          "alert_id": "ALM-RED-20260703-A1",
+          "detail_json": "{\"close_action\":\"warning_withdrawn\"}"
+        }
+      ],
+      "boundaries": [
+        {
+          "boundary_code": "BND-CASE-RED-2026-001-forward_curve_below_line-2026-07-01",
+          "description": "future segment's sourced contractual point is under the line",
+          "evidence_ref": "curve:CURVE-SF26-V1-SOURCED",
+          "status": "routed_next_period",
+          "created_at": "2026-07-03T18:00:00",
+          "resolved_at": "2026-07-10T12:00:00"
+        },
+        {
+          "boundary_code": "BND-CASE-RED-2026-001-known_non_interest_segment-2026-07-01",
+          "description": "cancelled coupons of truly redeemed serials; excluded from the live curve",
+          "evidence_ref": "curve:CURVE-SF26-V1-SOURCED",
+          "status": "routed_next_period",
+          "created_at": "2026-07-03T18:00:00",
+          "resolved_at": "2026-07-10T12:00:00"
+        }
+      ],
+      "withdrawals": [
+        {
+          "withdrawal_no": "WDR-20260710-A1",
+          "alert_id": "ALM-RED-20260703-A1",
+          "case_id": "CASE-RED-2026-001",
+          "run_id": "RUN-MAIN-02",
+          "evidence_version": "CURVE-SF26-V2-FOLLOWUP",
+          "reason": "新序列 CP-0710/CV-CP0710 实收 A-2、A-4 到期 P1 息票各 2.48；V2 显示 P1 现金端点 500bp 已回到旧红线 390bp 之上，原现金待证警告撤销",
+          "actor": "校验席-林岚",
+          "withdrawn_at": "2026-07-10T12:30:00"
+        }
+      ]
+    },
+    "historical_case": {
+      "case": {
+        "case_id": "CASE-RED-2025-007",
+        "course_code": "INV-2025",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第1版",
+        "original_alert_id": "ALM-RED-20251218-007",
+        "title": "往届红线案件 CASE-RED-2025-007（已关闭）",
+        "status": "closed",
+        "close_action": "historical_closed",
+        "opened_at": "2025-12-12T18:00:00",
+        "closed_at": "2025-12-18T17:00:00",
+        "resolution_json": "{\"lecture\":\"2025版 第1版\",\"outcome\":\"证据补齐后撤销警告并关闭案件\",\"threshold_bp\":420}",
+        "created_at": "2025-12-18T17:00:00"
+      },
+      "original_alert": {
+        "alert_id": "ALM-RED-20251218-007",
+        "course_code": "INV-2025",
+        "case_id": "CASE-RED-2025-007",
+        "curve_version": "CURVE-SF25-V1",
+        "threshold_bp": 420,
+        "metric": "matured_cash_low_bp",
+        "scope_period_start": "2026-01-01",
+        "severity": "warning_cash_gap",
+        "finding_json": "{\"historical\":true,\"resolution\":{\"lecture\":\"2025版 第1版\",\"outcome\":\"证据补齐后撤销警告并关闭案件\",\"threshold_bp\":420}}",
+        "status": "withdrawn",
+        "created_at": "2025-12-12T18:00:00",
+        "raised_by": "校验席-往届值班",
+        "withdrawn_at": "2025-12-18T17:00:00",
+        "withdrawal_ref": "WDR-HIST",
+        "note": "往年版次已办结红线案件，仅作台账留存"
+      },
+      "events": [
+        {
+          "event_at": "2025-12-12T18:00:00",
+          "event_type": "alert_raised",
+          "actor": "校验席-往届值班",
+          "run_id": null,
+          "curve_version": "CURVE-SF25-V1",
+          "alert_id": "ALM-RED-20251218-007",
+          "detail_json": "{\"historical\":true}"
+        },
+        {
+          "event_at": "2025-12-18T17:00:00",
+          "event_type": "case_closed",
+          "actor": "校验席-往届值班",
+          "run_id": null,
+          "curve_version": "CURVE-SF25-V1",
+          "alert_id": "ALM-RED-20251218-007",
+          "detail_json": "{\"lecture\":\"2025版 第1版\",\"outcome\":\"证据补齐后撤销警告并关闭案件\",\"threshold_bp\":420}"
+        }
+      ],
+      "boundaries": [],
+      "withdrawals": []
+    },
+    "decision": {
+      "decision_no": "DEC-LUNCH-20260710",
+      "decided_at": "2026-07-10T12:00:00",
+      "choice": "B_dual_version",
+      "historical_recalc_rounds_used": 0,
+      "rationale": "午休仅一轮历史复算额度：不提前统一换版（那会占用复算且改写在办口径）；A 班保留 2025 版旧口径与 V0/V1/V2 旧红线立即办案并完成撤销；B 班/下一时段启用 2026 版与教研室获批 V3 核验线（380bp）。V0/V1/V2/V3 同时可查，已发历史票不改写。",
+      "active_versions_json": "[\"CURVE-SF26-V0-PREISSUED\", \"CURVE-SF26-V1-SOURCED\", \"CURVE-SF26-V2-FOLLOWUP\", \"CURVE-SF26-V3-VERIFIED\"]",
+      "decided_by": "课程组+两间教研室+校验席"
+    },
+    "courses": [
+      {
+        "code": "INV-2025",
+        "title": "模拟投资课·2025 秋季往届班",
+        "series_code": "SF25",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第1版",
+        "red_line_bp": 420,
+        "metric": "matured_cash_low_bp",
+        "curve_adoption": "PIN:CURVE-SF25-V1",
+        "report_lock_version": "CURVE-SF25-V1",
+        "recalibration_policy": "lock_preissued",
+        "status": "active",
+        "created_at": "2025-09-01T09:00:00",
+        "updated_at": "2025-09-01T09:00:00"
+      },
+      {
+        "code": "INV-2026-A",
+        "title": "模拟投资课·秋季 A 班（已开课）",
+        "series_code": "SF26",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第2版",
+        "red_line_bp": 390,
+        "metric": "matured_cash_low_bp",
+        "curve_adoption": "LATEST",
+        "report_lock_version": "CURVE-SF26-V0-PREISSUED",
+        "recalibration_policy": "lock_preissued",
+        "status": "active",
+        "created_at": "2026-06-01T09:00:00",
+        "updated_at": "2026-06-01T09:00:00"
+      },
+      {
+        "code": "INV-2026-B",
+        "title": "模拟投资课·秋季 B 班（未开始）",
+        "series_code": "SF26",
+        "office_code": "OFF-JY-2",
+        "lecture_year": 2026,
+        "lecture_edition": "第1版",
+        "red_line_bp": 380,
+        "metric": "matured_cash_low_bp",
+        "curve_adoption": "OFFICE_VERIFIED",
+        "report_lock_version": "CURVE-SF26-V3-VERIFIED",
+        "recalibration_policy": "bulletin_recalibrate",
+        "status": "active",
+        "created_at": "2026-06-01T09:00:00",
+        "updated_at": "2026-06-01T09:00:00"
+      }
+    ],
+    "offices": [
+      {
+        "code": "OFF-JY-1",
+        "name": "第一教研室（已开课 A 班·在场组）",
+        "approved_verify_version": null,
+        "updated_at": "2026-06-01T09:00:00",
+        "note": "接收模拟投资课固定日期序列；A 班学生手持 2025 版讲义旧红线"
+      },
+      {
+        "code": "OFF-JY-2",
+        "name": "第二教研室（未开始 B 班·新版）",
+        "approved_verify_version": "CURVE-SF26-V3-VERIFIED",
+        "updated_at": "2026-07-10T12:00:00",
+        "note": "接收同一序列；B 班使用 2026 版讲义与获批核验版本"
+      }
+    ]
+  },
+  "exp1_voucher_swap": {
+    "db": "run1_voucher_swap.sqlite",
+    "lever": "replace exactly one confirmed voucher CV-CP0710 -> CV-CP0710-R1",
+    "runs": [
+      {
+        "run_id": "RUN-EXP1-BASE",
+        "run_at": "2026-07-03T18:00:00",
+        "scenario": "baseline_first_processing",
+        "course_code": "INV-2026-A",
+        "book_fingerprint": "a3a1a69a8dacb616",
+        "evidence_fingerprint": "692da5054c0749b7",
+        "adoption_rule": "LATEST",
+        "adopted_curve": "CURVE-SF26-V1-SOURCED",
+        "curve_digest": "440abbaffc802036",
+        "threshold_bp": 390,
+        "original_alert_id": "ALM-EXP1-001",
+        "case_id": "CASE-EXP1-001",
+        "action": "raise_alert"
+      },
+      {
+        "run_id": "RUN-EXP1-HEAD",
+        "run_at": "2026-07-10T12:30:00",
+        "scenario": "exp1_replace_one_confirmed_voucher",
+        "course_code": "INV-2026-A",
+        "book_fingerprint": "f96f34765a6926e0",
+        "evidence_fingerprint": "d37a9b5ad22b245e",
+        "adoption_rule": "LATEST",
+        "adopted_curve": "CURVE-SF26-SWAP1-VOUCHER",
+        "curve_digest": "eac4533aedbd41ee",
+        "threshold_bp": 390,
+        "original_alert_id": "ALM-EXP1-001",
+        "case_id": "CASE-EXP1-001",
+        "action": "keep_pending"
+      }
+    ],
+    "versions": [
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V0-PREISSUED",
+          "kind": "preissued",
+          "published_at": "2026-06-01T18:00:00",
+          "as_of": "2026-06-01T18:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": null,
+          "status": "active",
+          "digest": "6836fab8fadcfa25"
+        },
+        "periods": [
+          {
+            "id": 1,
+            "version_code": "CURVE-SF26-V0-PREISSUED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 992,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 0,
+            "high_bp": 500
+          },
+          {
+            "id": 2,
+            "version_code": "CURVE-SF26-V0-PREISSUED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 808,
+            "non_interest_cents": 0,
+            "alive_cents": 808,
+            "low_bp": 0,
+            "high_bp": 401
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 1,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 3,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 5,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 7,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 2,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 6,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V1-SOURCED",
+          "kind": "sourced",
+          "published_at": "2026-07-03T18:00:00",
+          "as_of": "2026-07-03T18:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": "CURVE-SF26-V0-PREISSUED",
+          "status": "active",
+          "digest": "440abbaffc802036"
+        },
+        "periods": [
+          {
+            "id": 3,
+            "version_code": "CURVE-SF26-V1-SOURCED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 496,
+            "receivable_cents": 496,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 250,
+            "high_bp": 500
+          },
+          {
+            "id": 4,
+            "version_code": "CURVE-SF26-V1-SOURCED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 200
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "due_unpaid",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 3,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "due_unpaid",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 7,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V2-FOLLOWUP",
+          "kind": "followup",
+          "published_at": "2026-07-10T11:00:00",
+          "as_of": "2026-07-10T11:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": "CURVE-SF26-V1-SOURCED",
+          "status": "active",
+          "digest": "c86fd142aa3a23fe"
+        },
+        "periods": [
+          {
+            "id": 5,
+            "version_code": "CURVE-SF26-V2-FOLLOWUP",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 992,
+            "receivable_cents": 0,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 500,
+            "high_bp": 500
+          },
+          {
+            "id": 6,
+            "version_code": "CURVE-SF26-V2-FOLLOWUP",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 200
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 3,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 7,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-SWAP1-VOUCHER",
+          "kind": "swap_recheck",
+          "published_at": "2026-07-10T11:30:00",
+          "as_of": "2026-07-10T11:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": "CURVE-SF26-V2-FOLLOWUP",
+          "status": "active",
+          "digest": "eac4533aedbd41ee"
+        },
+        "periods": [
+          {
+            "id": 7,
+            "version_code": "CURVE-SF26-SWAP1-VOUCHER",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 744,
+            "receivable_cents": 248,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 375,
+            "high_bp": 500
+          },
+          {
+            "id": 8,
+            "version_code": "CURVE-SF26-SWAP1-VOUCHER",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 200
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 3,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T11:30:00",
+                  "confirmed_by": "银行复函核验-周岚",
+                  "voucher_no": "CV-CP0710-R1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "evidence_pending",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 7,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      }
+    ],
+    "head_run": {
+      "run_id": "RUN-EXP1-HEAD",
+      "run_at": "2026-07-10T12:30:00",
+      "scenario": "exp1_replace_one_confirmed_voucher",
+      "course": {
+        "code": "INV-2026-A",
+        "title": "模拟投资课·秋季 A 班（已开课）",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第2版",
+        "red_line_bp": 390,
+        "adoption_rule": "LATEST",
+        "report_lock_version": "CURVE-SF26-V0-PREISSUED",
+        "recalibration_policy": "lock_preissued"
+      },
+      "adopted_curve": {
+        "version_code": "CURVE-SF26-SWAP1-VOUCHER",
+        "kind": "swap_recheck",
+        "published_at": "2026-07-10T11:30:00",
+        "as_of": "2026-07-10T11:00:00",
+        "caliber": "gross_registered_face",
+        "bulletin_no": null,
+        "parent_version": "CURVE-SF26-V2-FOLLOWUP",
+        "digest": "eac4533aedbd41ee"
+      },
+      "threshold_bp": 390,
+      "original_alert_id": "ALM-EXP1-001",
+      "case_id": "CASE-EXP1-001",
+      "book_fingerprint": "f96f34765a6926e0",
+      "evidence_fingerprint": "d37a9b5ad22b245e",
+      "evaluation": {
+        "findings": [
+          {
+            "period_start": "2026-01-01",
+            "pay_date": "2026-07-01",
+            "low_bp": 375,
+            "high_bp": 500,
+            "cash_cents": 744,
+            "receivable_cents": 248,
+            "non_interest_cents": 0,
+            "face_base_cents": 40000,
+            "threshold_bp": 390,
+            "severity": "warning_cash_gap",
+            "kind": "matured_cash_gap",
+            "shortfall_bp": 15,
+            "curable_by_receivables": true
+          }
+        ],
+        "boundaries": [
+          {
+            "period_start": "2026-07-01",
+            "pay_date": "2027-01-01",
+            "low_bp": 0,
+            "high_bp": 200,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "face_base_cents": 40000,
+            "threshold_bp": 390,
+            "kind": "forward_curve_below_line",
+            "gap_bp": 190,
+            "note": "future segment's sourced contractual point is under the line"
+          },
+          {
+            "period_start": "2026-07-01",
+            "kind": "known_non_interest_segment",
+            "non_interest_cents": 404,
+            "note": "cancelled coupons of truly redeemed serials; excluded from the live curve"
+          }
+        ],
+        "action_recommendation": "withdraw_or_keep_evidence"
+      },
+      "recommended_action": "withdraw_or_keep_evidence",
+      "digest_verified": true
+    },
+    "action": {
+      "case_id": "CASE-EXP1-001",
+      "alert_id": "ALM-EXP1-001",
+      "status": "pending_review",
+      "boundary": "BND-EXP1-A4-VOUCHER-EVIDENCE",
+      "alert_status": "active"
+    },
+    "case_ledger": {
+      "case": {
+        "case_id": "CASE-EXP1-001",
+        "course_code": "INV-2026-A",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第2版",
+        "original_alert_id": "ALM-EXP1-001",
+        "title": "提前停息后基准红线预警 CASE-EXP1-001（P1 到期实收口径低于 390bp）",
+        "status": "pending_review",
+        "close_action": null,
+        "opened_at": "2026-07-03T18:00:00",
+        "closed_at": null,
+        "resolution_json": null,
+        "created_at": "2026-07-03T18:00:00"
+      },
+      "original_alert": {
+        "alert_id": "ALM-EXP1-001",
+        "course_code": "INV-2026-A",
+        "case_id": "CASE-EXP1-001",
+        "curve_version": "CURVE-SF26-V1-SOURCED",
+        "threshold_bp": 390,
+        "metric": "matured_cash_low_bp",
+        "scope_period_start": "2026-01-01",
+        "severity": "warning_cash_gap",
+        "finding_json": "{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}",
+        "status": "active",
+        "created_at": "2026-07-03T18:00:00",
+        "raised_by": "校验席-林岚",
+        "withdrawn_at": null,
+        "withdrawal_ref": null,
+        "note": "首次处理按课程配置采用的曲线生成的原报警票，快照不可改写"
+      },
+      "events": [
+        {
+          "event_at": "2026-07-03T18:00:00",
+          "event_type": "alert_raised",
+          "actor": "校验席-林岚",
+          "run_id": "RUN-EXP1-BASE",
+          "curve_version": "CURVE-SF26-V1-SOURCED",
+          "alert_id": "ALM-EXP1-001",
+          "detail_json": "{\"all_findings\":[{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}],\"boundaries\":[{\"cash_cents\":0,\"face_base_cents\":40000,\"gap_bp\":190,\"high_bp\":200,\"kind\":\"forward_curve_below_line\",\"low_bp\":0,\"non_interest_cents\":404,\"note\":\"future segment's sourced contractual point is under the line\",\"pay_date\":\"2027-01-01\",\"period_start\":\"2026-07-01\",\"receivable_cents\":404,\"threshold_bp\":390},{\"kind\":\"known_non_interest_segment\",\"non_interest_cents\":404,\"note\":\"cancelled coupons of truly redeemed serials; excluded from the live curve\",\"period_start\":\"2026-07-01\"}],\"finding\":{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}}"
+        },
+        {
+          "event_at": "2026-07-10T12:30:00",
+          "event_type": "run_processed",
+          "actor": "校验席引擎",
+          "run_id": "RUN-EXP1-HEAD",
+          "curve_version": "CURVE-SF26-SWAP1-VOUCHER",
+          "alert_id": "ALM-EXP1-001",
+          "detail_json": "{\"action\":null,\"boundaries\":[{\"cash_cents\":0,\"face_base_cents\":40000,\"gap_bp\":190,\"high_bp\":200,\"kind\":\"forward_curve_below_line\",\"low_bp\":0,\"non_interest_cents\":404,\"note\":\"future segment's sourced contractual point is under the line\",\"pay_date\":\"2027-01-01\",\"period_start\":\"2026-07-01\",\"receivable_cents\":404,\"threshold_bp\":390},{\"kind\":\"known_non_interest_segment\",\"non_interest_cents\":404,\"note\":\"cancelled coupons of truly redeemed serials; excluded from the live curve\",\"period_start\":\"2026-07-01\"}],\"findings\":[{\"cash_cents\":744,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":375,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":248,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":15,\"threshold_bp\":390}],\"scenario\":\"exp1_replace_one_confirmed_voucher\"}"
+        },
+        {
+          "event_at": "2026-07-10T12:30:00",
+          "event_type": "kept_pending",
+          "actor": "校验席-林岚",
+          "run_id": "RUN-EXP1-HEAD",
+          "curve_version": "CURVE-SF26-SWAP1-VOUCHER",
+          "alert_id": "ALM-EXP1-001",
+          "detail_json": "{\"alert_remains\":\"active\",\"boundary_code\":\"BND-EXP1-A4-VOUCHER-EVIDENCE\",\"boundary_description\":\"被替换确收券 CV-CP0710-R1 仅覆盖 A-2 的 P1 息票 2.48；A-4 的 2.48 虽已在账本 CP-0710 收款，却缺 active 确收证据，计入待证应收；原红线报警保持生效\"}"
+        }
+      ],
+      "boundaries": [
+        {
+          "boundary_code": "BND-CASE-EXP1-001-forward_curve_below_line-2026-07-01",
+          "description": "future segment's sourced contractual point is under the line",
+          "evidence_ref": "curve:CURVE-SF26-V1-SOURCED",
+          "status": "open",
+          "created_at": "2026-07-03T18:00:00",
+          "resolved_at": null
+        },
+        {
+          "boundary_code": "BND-CASE-EXP1-001-known_non_interest_segment-2026-07-01",
+          "description": "cancelled coupons of truly redeemed serials; excluded from the live curve",
+          "evidence_ref": "curve:CURVE-SF26-V1-SOURCED",
+          "status": "open",
+          "created_at": "2026-07-03T18:00:00",
+          "resolved_at": null
+        },
+        {
+          "boundary_code": "BND-EXP1-A4-VOUCHER-EVIDENCE",
+          "description": "被替换确收券 CV-CP0710-R1 仅覆盖 A-2 的 P1 息票 2.48；A-4 的 2.48 虽已在账本 CP-0710 收款，却缺 active 确收证据，计入待证应收；原红线报警保持生效",
+          "evidence_ref": "CV-CP0710-R1 / BA-20260710-CP-R1",
+          "status": "open",
+          "created_at": "2026-07-10T12:30:00",
+          "resolved_at": null
+        }
+      ],
+      "withdrawals": []
+    }
+  },
+  "exp2_version_switch": {
+    "db": "run2_version_switch.sqlite",
+    "lever": "fixed sequence; course adoption switched to OFFICE_VERIFIED V3",
+    "runs": [
+      {
+        "run_id": "RUN-EXP2-BASE",
+        "run_at": "2026-07-03T18:00:00",
+        "scenario": "baseline_first_processing",
+        "course_code": "INV-2026-A",
+        "book_fingerprint": "a3a1a69a8dacb616",
+        "evidence_fingerprint": "692da5054c0749b7",
+        "adoption_rule": "LATEST",
+        "adopted_curve": "CURVE-SF26-V1-SOURCED",
+        "curve_digest": "440abbaffc802036",
+        "threshold_bp": 390,
+        "original_alert_id": "ALM-EXP2-001",
+        "case_id": "CASE-EXP2-001",
+        "action": "raise_alert"
+      },
+      {
+        "run_id": "RUN-EXP2-HEAD",
+        "run_at": "2026-07-10T12:30:00",
+        "scenario": "exp2_fixed_sequence_version_only_switch",
+        "course_code": "INV-2026-A",
+        "book_fingerprint": "f96f34765a6926e0",
+        "evidence_fingerprint": "a1ebc4c2e948d99a",
+        "adoption_rule": "OFFICE_VERIFIED",
+        "adopted_curve": "CURVE-SF26-V3-VERIFIED",
+        "curve_digest": "f3383981dfa9bd89",
+        "threshold_bp": 390,
+        "original_alert_id": "ALM-EXP2-001",
+        "case_id": "CASE-EXP2-001",
+        "action": "close_case"
+      }
+    ],
+    "versions": [
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V0-PREISSUED",
+          "kind": "preissued",
+          "published_at": "2026-06-01T18:00:00",
+          "as_of": "2026-06-01T18:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": null,
+          "status": "active",
+          "digest": "6836fab8fadcfa25"
+        },
+        "periods": [
+          {
+            "id": 1,
+            "version_code": "CURVE-SF26-V0-PREISSUED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 992,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 0,
+            "high_bp": 500
+          },
+          {
+            "id": 2,
+            "version_code": "CURVE-SF26-V0-PREISSUED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 808,
+            "non_interest_cents": 0,
+            "alive_cents": 808,
+            "low_bp": 0,
+            "high_bp": 401
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 1,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 3,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 5,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 7,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 2,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 6,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V1-SOURCED",
+          "kind": "sourced",
+          "published_at": "2026-07-03T18:00:00",
+          "as_of": "2026-07-03T18:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": "CURVE-SF26-V0-PREISSUED",
+          "status": "active",
+          "digest": "440abbaffc802036"
+        },
+        "periods": [
+          {
+            "id": 3,
+            "version_code": "CURVE-SF26-V1-SOURCED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 496,
+            "receivable_cents": 496,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 250,
+            "high_bp": 500
+          },
+          {
+            "id": 4,
+            "version_code": "CURVE-SF26-V1-SOURCED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 200
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "due_unpaid",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 3,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "due_unpaid",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 7,
+              "pay_date": "2026-07-01T00:00:00",
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V2-FOLLOWUP",
+          "kind": "followup",
+          "published_at": "2026-07-10T11:00:00",
+          "as_of": "2026-07-10T11:00:00",
+          "caliber": "gross_registered_face",
+          "bulletin_no": null,
+          "parent_version": "CURVE-SF26-V1-SOURCED",
+          "status": "active",
+          "digest": "c86fd142aa3a23fe"
+        },
+        "periods": [
+          {
+            "id": 5,
+            "version_code": "CURVE-SF26-V2-FOLLOWUP",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 992,
+            "receivable_cents": 0,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 500,
+            "high_bp": 500
+          },
+          {
+            "id": 6,
+            "version_code": "CURVE-SF26-V2-FOLLOWUP",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 40000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 200
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 3,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 7,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      },
+      {
+        "version": {
+          "version_code": "CURVE-SF26-V3-VERIFIED",
+          "kind": "verified",
+          "published_at": "2026-07-10T12:00:00",
+          "as_of": "2026-07-10T12:00:00",
+          "caliber": "live_pool",
+          "bulletin_no": "BUL-2026-07-STOP",
+          "parent_version": "CURVE-SF26-V2-FOLLOWUP",
+          "status": "active",
+          "digest": "f3383981dfa9bd89"
+        },
+        "periods": [
+          {
+            "id": 7,
+            "version_code": "CURVE-SF26-V3-VERIFIED",
+            "period_start": "2026-01-01",
+            "period_end": "2026-07-01",
+            "pay_date": "2026-07-01",
+            "days": 181,
+            "face_base_cents": 40000,
+            "cash_cents": 992,
+            "receivable_cents": 0,
+            "non_interest_cents": 0,
+            "alive_cents": 992,
+            "low_bp": 500,
+            "high_bp": 500
+          },
+          {
+            "id": 8,
+            "version_code": "CURVE-SF26-V3-VERIFIED",
+            "period_start": "2026-07-01",
+            "period_end": "2027-01-01",
+            "pay_date": "2027-01-01",
+            "days": 184,
+            "face_base_cents": 20000,
+            "cash_cents": 0,
+            "receivable_cents": 404,
+            "non_interest_cents": 404,
+            "alive_cents": 404,
+            "low_bp": 0,
+            "high_bp": 401
+          }
+        ],
+        "components": [
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-1",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 1,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-01T10:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC1"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-2",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 3,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-3",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 5,
+              "period_start": "2026-01-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-02T15:00:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-RC2"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-01-01",
+            "serial": "A-4",
+            "bucket": "cash",
+            "subkind": "paid_vouchered",
+            "amount_cents": 248,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 248,
+              "cash_refs": [
+                {
+                  "amount_cents": 248,
+                  "label": "CP-0710",
+                  "received_at": "2026-07-10T10:00:00",
+                  "source": "coupon_receipt"
+                }
+              ],
+              "coupon_id": 7,
+              "period_start": "2026-01-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 1,
+                "day_count": 181,
+                "rate_bp": 500,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 248,
+              "vouchers": [
+                {
+                  "amount_cents": 248,
+                  "confirmed_at": "2026-07-10T10:30:00",
+                  "confirmed_by": "现金室-周岚",
+                  "voucher_no": "CV-CP0710"
+                }
+              ]
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-1",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 1,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-1",
+                  "received_at": "2026-07-01T09:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 2,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-1",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-2",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 2,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 4,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-2",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-3",
+            "bucket": "non_interest",
+            "subkind": "cancelled_cessation",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": {
+                "label": "CALL-2026-01",
+                "redemption_date": "2026-07-01T00:00:00",
+                "registration_cutoff": "2026-06-20T00:00:00"
+              },
+              "bond_id": 3,
+              "bond_status": "redeemed",
+              "cash_refs": [
+                {
+                  "coupon_cents": 248,
+                  "label": "RC-2",
+                  "received_at": "2026-07-02T11:00:00",
+                  "source": "redemption_receipt"
+                }
+              ],
+              "coupon_id": 6,
+              "period_start": "2026-07-01",
+              "redeemed_at": "2026-07-01T00:00:00",
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-3",
+              "series": "SF26"
+            }
+          },
+          {
+            "period_start": "2026-07-01",
+            "serial": "A-4",
+            "bucket": "receivable",
+            "subkind": "future_scheduled",
+            "amount_cents": 202,
+            "sources": {
+              "announcement": null,
+              "bond_id": 4,
+              "bond_status": "outstanding",
+              "book_paid_cents": 0,
+              "cash_refs": [],
+              "coupon_id": 8,
+              "pay_date": "2027-01-01T00:00:00",
+              "period_start": "2026-07-01",
+              "redeemed_at": null,
+              "registration": {
+                "coupon_period_id": 2,
+                "day_count": 184,
+                "rate_bp": 400,
+                "series_code": "SF26"
+              },
+              "serial": "A-4",
+              "series": "SF26",
+              "vouchered_cents": 0,
+              "vouchers": []
+            }
+          }
+        ],
+        "digest_ok": true
+      }
+    ],
+    "head_run": {
+      "run_id": "RUN-EXP2-HEAD",
+      "run_at": "2026-07-10T12:30:00",
+      "scenario": "exp2_fixed_sequence_version_only_switch",
+      "course": {
+        "code": "INV-2026-A",
+        "title": "模拟投资课·秋季 A 班（已开课）",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第2版",
+        "red_line_bp": 390,
+        "adoption_rule": "OFFICE_VERIFIED",
+        "report_lock_version": "CURVE-SF26-V0-PREISSUED",
+        "recalibration_policy": "lock_preissued"
+      },
+      "adopted_curve": {
+        "version_code": "CURVE-SF26-V3-VERIFIED",
+        "kind": "verified",
+        "published_at": "2026-07-10T12:00:00",
+        "as_of": "2026-07-10T12:00:00",
+        "caliber": "live_pool",
+        "bulletin_no": "BUL-2026-07-STOP",
+        "parent_version": "CURVE-SF26-V2-FOLLOWUP",
+        "digest": "f3383981dfa9bd89"
+      },
+      "threshold_bp": 390,
+      "original_alert_id": "ALM-EXP2-001",
+      "case_id": "CASE-EXP2-001",
+      "book_fingerprint": "f96f34765a6926e0",
+      "evidence_fingerprint": "a1ebc4c2e948d99a",
+      "evaluation": {
+        "findings": [],
+        "boundaries": [
+          {
+            "period_start": "2026-07-01",
+            "kind": "known_non_interest_segment",
+            "non_interest_cents": 404,
+            "note": "cancelled coupons of truly redeemed serials; excluded from the live curve"
+          }
+        ],
+        "action_recommendation": "clear"
+      },
+      "recommended_action": "clear",
+      "digest_verified": true
+    },
+    "action": {
+      "case_id": "CASE-EXP2-001",
+      "alert_id": "ALM-EXP2-001",
+      "close_ref": "CLOSE-EXP2-001",
+      "status": "closed"
+    },
+    "case_ledger": {
+      "case": {
+        "case_id": "CASE-EXP2-001",
+        "course_code": "INV-2026-A",
+        "office_code": "OFF-JY-1",
+        "lecture_year": 2025,
+        "lecture_edition": "第2版",
+        "original_alert_id": "ALM-EXP2-001",
+        "title": "提前停息后基准红线预警 CASE-EXP2-001（P1 到期实收口径低于 390bp）",
+        "status": "closed",
+        "close_action": "case_closed",
+        "opened_at": "2026-07-03T18:00:00",
+        "closed_at": "2026-07-10T12:30:00",
+        "resolution_json": "{\"actor\":\"校验席-林岚\",\"close_ref\":\"CLOSE-EXP2-001\",\"curve_version\":\"CURVE-SF26-V3-VERIFIED\",\"resolution\":\"固定序列（book fingerprint 与基线一致）经新序列 RC-3 补齐 P1 现金，且课程仅切换到教研室获批 V3 核验版：P1 现金端点 500bp、P2 活券池 401bp 均不低于旧红线 390bp；提前停息段已按公报隔离为 known_non_interest\",\"run_id\":\"RUN-EXP2-HEAD\"}",
+        "created_at": "2026-07-03T18:00:00"
+      },
+      "original_alert": {
+        "alert_id": "ALM-EXP2-001",
+        "course_code": "INV-2026-A",
+        "case_id": "CASE-EXP2-001",
+        "curve_version": "CURVE-SF26-V1-SOURCED",
+        "threshold_bp": 390,
+        "metric": "matured_cash_low_bp",
+        "scope_period_start": "2026-01-01",
+        "severity": "warning_cash_gap",
+        "finding_json": "{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}",
+        "status": "withdrawn",
+        "created_at": "2026-07-03T18:00:00",
+        "raised_by": "校验席-林岚",
+        "withdrawn_at": "2026-07-10T12:30:00",
+        "withdrawal_ref": "CLOSE-EXP2-001",
+        "note": "首次处理按课程配置采用的曲线生成的原报警票，快照不可改写"
+      },
+      "events": [
+        {
+          "event_at": "2026-07-03T18:00:00",
+          "event_type": "alert_raised",
+          "actor": "校验席-林岚",
+          "run_id": "RUN-EXP2-BASE",
+          "curve_version": "CURVE-SF26-V1-SOURCED",
+          "alert_id": "ALM-EXP2-001",
+          "detail_json": "{\"all_findings\":[{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}],\"boundaries\":[{\"cash_cents\":0,\"face_base_cents\":40000,\"gap_bp\":190,\"high_bp\":200,\"kind\":\"forward_curve_below_line\",\"low_bp\":0,\"non_interest_cents\":404,\"note\":\"future segment's sourced contractual point is under the line\",\"pay_date\":\"2027-01-01\",\"period_start\":\"2026-07-01\",\"receivable_cents\":404,\"threshold_bp\":390},{\"kind\":\"known_non_interest_segment\",\"non_interest_cents\":404,\"note\":\"cancelled coupons of truly redeemed serials; excluded from the live curve\",\"period_start\":\"2026-07-01\"}],\"finding\":{\"cash_cents\":496,\"curable_by_receivables\":true,\"face_base_cents\":40000,\"high_bp\":500,\"kind\":\"matured_cash_gap\",\"low_bp\":250,\"non_interest_cents\":0,\"pay_date\":\"2026-07-01\",\"period_start\":\"2026-01-01\",\"receivable_cents\":496,\"severity\":\"warning_cash_gap\",\"shortfall_bp\":140,\"threshold_bp\":390}}"
+        },
+        {
+          "event_at": "2026-07-10T12:30:00",
+          "event_type": "run_processed",
+          "actor": "校验席引擎",
+          "run_id": "RUN-EXP2-HEAD",
+          "curve_version": "CURVE-SF26-V3-VERIFIED",
+          "alert_id": "ALM-EXP2-001",
+          "detail_json": "{\"action\":null,\"boundaries\":[{\"kind\":\"known_non_interest_segment\",\"non_interest_cents\":404,\"note\":\"cancelled coupons of truly redeemed serials; excluded from the live curve\",\"period_start\":\"2026-07-01\"}],\"findings\":[],\"scenario\":\"exp2_fixed_sequence_version_only_switch\"}"
+        },
+        {
+          "event_at": "2026-07-10T12:30:00",
+          "event_type": "case_closed",
+          "actor": "校验席-林岚",
+          "run_id": "RUN-EXP2-HEAD",
+          "curve_version": "CURVE-SF26-V3-VERIFIED",
+          "alert_id": "ALM-EXP2-001",
+          "detail_json": "{\"close_ref\":\"CLOSE-EXP2-001\",\"resolution\":\"固定序列（book fingerprint 与基线一致）经新序列 RC-3 补齐 P1 现金，且课程仅切换到教研室获批 V3 核验版：P1 现金端点 500bp、P2 活券池 401bp 均不低于旧红线 390bp；提前停息段已按公报隔离为 known_non_interest\"}"
+        }
+      ],
+      "boundaries": [
+        {
+          "boundary_code": "BND-CASE-EXP2-001-forward_curve_below_line-2026-07-01",
+          "description": "future segment's sourced contractual point is under the line",
+          "evidence_ref": "curve:CURVE-SF26-V1-SOURCED",
+          "status": "resolved",
+          "created_at": "2026-07-03T18:00:00",
+          "resolved_at": "2026-07-10T12:30:00"
+        },
+        {
+          "boundary_code": "BND-CASE-EXP2-001-known_non_interest_segment-2026-07-01",
+          "description": "cancelled coupons of truly redeemed serials; excluded from the live curve",
+          "evidence_ref": "curve:CURVE-SF26-V1-SOURCED",
+          "status": "resolved",
+          "created_at": "2026-07-03T18:00:00",
+          "resolved_at": "2026-07-10T12:30:00"
+        }
+      ],
+      "withdrawals": []
+    }
+  },
+  "cross_checks": {
+    "exp1_exp2_head_book_fingerprint_equal": true,
+    "exp1_exp2_head_evidence_fingerprint_differ": true,
+    "all_digests_verified": true
+  }
+}

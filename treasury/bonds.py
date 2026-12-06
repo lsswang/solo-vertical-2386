@@ -503,6 +503,90 @@ def _apply_coupon_cash(conn: sqlite3.Connection, bond_id: int, cash: int, as_of:
         cash -= take
 
 
+def apply_coupon_receipt(
+    conn: sqlite3.Connection,
+    receipt_label: str,
+    series_code: str,
+    amount_cents: int,
+    received_at: str,
+    lines: Sequence[dict],
+    note: Optional[str] = None,
+) -> dict:
+    """Record a coupon-only cash receipt and book it against named coupons.
+
+    Unlike :func:`apply_redemption_receipt` this never touches principal or
+    redemption state: a later/standalone coupon collection for still-outstanding
+    serials (for example the two due first-period coupons of uncalled neighbours)
+    is evidence that only those coupon components are now countable cash.
+
+    ``lines`` is a sequence of ``{"serial", "period_start", "amount_cents"}``;
+    the line amounts must sum to the receipt amount and each target coupon must
+    still have room for the payment.
+    """
+    if amount_cents <= 0:
+        raise TreasuryError("coupon receipt amount must be positive")
+    if not lines:
+        raise TreasuryError("coupon receipt must name at least one coupon line")
+    if sum(int(line["amount_cents"]) for line in lines) != int(amount_cents):
+        raise TreasuryError("coupon receipt lines must sum to the receipt amount")
+    series = _series_row(conn, series_code)
+    received = norm_dt(received_at)
+    try:
+        cur = conn.execute(
+            """INSERT INTO coupon_receipts(label, series_id, amount_cents,
+                   received_at, note, created_at)
+               VALUES (?,?,?,?,?,?)""",
+            (receipt_label, int(series["id"]), int(amount_cents), received,
+             note, now_iso()),
+        )
+    except sqlite3.IntegrityError as exc:
+        raise TreasuryError(f"coupon receipt {receipt_label} already exists") from exc
+    receipt_id = int(cur.lastrowid)
+
+    allocated = []
+    for line in lines:
+        serial = line["serial"]
+        line_amount = int(line["amount_cents"])
+        period_start = norm_dt(line["period_start"])[:10]
+        bond = _bond_row(conn, series_code, serial)
+        coupon = conn.execute(
+            """SELECT * FROM coupons WHERE bond_id = ? AND substr(period_start,1,10) = ?""",
+            (int(bond["id"]), period_start),
+        ).fetchone()
+        if coupon is None:
+            raise TreasuryError(f"no coupon for {series_code}/{serial} period {period_start}")
+        if coupon["status"] == "cancelled":
+            raise TreasuryError(f"coupon {serial} {period_start} is cancelled; no cash can book")
+        room = int(coupon["amount_cents"]) - int(coupon["paid_cents"])
+        if line_amount <= 0 or line_amount > room:
+            raise TreasuryError(
+                f"coupon line {serial} {period_start} amount {line_amount} exceeds room {room}"
+            )
+        new_paid = int(coupon["paid_cents"]) + line_amount
+        status = "paid" if new_paid >= int(coupon["amount_cents"]) else "paid_partial"
+        conn.execute(
+            "UPDATE coupons SET paid_cents = ?, status = ? WHERE id = ?",
+            (new_paid, status, int(coupon["id"])),
+        )
+        conn.execute(
+            """INSERT INTO coupon_receipt_allocations(receipt_id, bond_id, coupon_id,
+                   amount_cents, allocated_at)
+               VALUES (?,?,?,?,?)""",
+            (receipt_id, int(bond["id"]), int(coupon["id"]), line_amount, received),
+        )
+        allocated.append(
+            {
+                "serial": serial,
+                "period_start": period_start,
+                "coupon_id": int(coupon["id"]),
+                "amount_cents": line_amount,
+                "coupon_status": status,
+            }
+        )
+    conn.commit()
+    return {"receipt_id": receipt_id, "label": receipt_label, "allocated": allocated}
+
+
 def _mark_redeemed(conn: sqlite3.Connection, bond_id: int, redemption_date: str) -> None:
     conn.execute(
         """UPDATE bonds SET status = 'redeemed', redeemed_at = ?, called_at = ?
